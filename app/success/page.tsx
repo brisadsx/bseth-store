@@ -57,8 +57,8 @@ export default function SuccessPage() {
           <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#421A1E]">
             ¡Pedido confirmado!
           </h1>
-          <p className="text-base md:text-lg text-[#7B6B64] leading-relaxed">
-            Tu pago fue procesado correctamente. Te contactamos pronto para coordinar la entrega.
+          <p className="text-base md:text-lg text-[#7B6B64] leading-tight">
+            Tu pago fue procesado correctamente. En breve recibirás un mensaje de confirmación con los detalles de tu pedido.
           </p>
         </motion.div>
 
@@ -75,21 +75,21 @@ export default function SuccessPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="flex flex-col gap-3 bg-[#FFFDFB] border border-[#E6D8CF] rounded-sm p-5 w-full text-left shadow-sm"
+          className="flex flex-col gap-3"
         >
-          <p className="text-sm font-semibold text-[#421A1E] uppercase tracking-wider">¿Qué pasa ahora?</p>
-          <ul className="flex flex-col gap-2 text-sm text-[#7B6B64]">
+          <p className="text-[18px] font-semibold text-[#421A1E] tracking-tight">¿Qué pasa ahora?</p>
+          <ul className="flex flex-col gap-2 leading-tight text-[15px] text-[#7B6B64]">
             <li className="flex items-start gap-2">
-              <span className="text-[#BD7A50] font-bold mt-0.5">01.</span>
-              Revisamos tu pedido y te confirmamos por WhatsApp.
+              <span className="text-[#BD7A50] font-bold mt-0.5">1.</span>
+              Te escribimos para confirmar tu pedido. Y si tenes alguna duda, podés responder a ese mensaje y te ayudamos.
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#BD7A50] font-bold mt-0.5">02.</span>
-              Coordinamos la entrega o el punto de retiro.
+              <span className="text-[#BD7A50] font-bold mt-0.5">2.</span>
+              Preparamos tu bolso lo más rápido posible para que lo tengas en tus manos. 
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#BD7A50] font-bold mt-0.5">03.</span>
-              Tu bolso llega a tu puerta o te esperamos en Borges 1975.
+              <span className="text-[#BD7A50] font-bold mt-0.5">3.</span>
+              Te avisamos cuando está listo. Lo enviamos o te esperamos en Borges 1975 (Palermo Soho) para que lo retires.
             </li>
           </ul>
         </motion.div>
@@ -102,7 +102,7 @@ export default function SuccessPage() {
         >
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#BD7A50] hover:text-[#8C5A39] underline underline-offset-4 transition-colors"
+            className="inline-flex items-center gap-2 text-[15px] font-normal text-[#BD7A50] hover:text-[#8C5A39] underline underline-offset-4 transition-colors"
           >
             ← Seguir comprando
           </Link>

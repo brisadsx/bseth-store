@@ -24,22 +24,22 @@ export const products: Product[] = [
     name: "Bolso Grande",
     price: 62000,
     priceCash: 49600,
-    description: `Bolso Cass: funcionalidad y estilo en un solo bolso.
+    description: `Bolso Grande: funcionalidad y estilo en armonía
 
-Es el bolso perfecto para quienes buscan practicidad sin sacrificar diseño. Su interior semi impermeable protege tus pertenencias y facilita la limpieza, ideal para el uso diario.
+El aliado perfecto para tu día a día. Diseñado para quienes buscan practicidad sin sacrificar el diseño, combina una gran capacidad de guardado con un interior semi-impermeable que protege tus cosas y se limpia sin esfuerzo.
 
-Este bolso cuenta con gran capacidad + cierre externo para mayor seguridad y varios compartimientos pensados para mantener todo en orden:
-· Portabotella para hasta 1 litro, ideal para evitar derrames, guardar el mate usado, entre otros.
-· Portallave con gancho, para tener tus llaves siempre a mano.
-· Separación interna que ayuda a organizar tus cosas.
-· Bolsillo interno con cierre, perfecto para objetos pequeños.
+Tiene un cierre externo para mayor seguridad y compartimientos pensados para mantener el orden de forma natural:
 
-Además, su correa regulable te permite usarlo como morral o cartera, adaptándose a tu estilo y necesidad del momento.
-Diseñado para acompañarte con estilo y funcionalidad en cada momento.`,
+Portabotella de hasta 1 litro, ideal para evitar derrames o guardar el mate.
+Portallaves con gancho para tenerlas siempre a mano.
+Separador interno que organiza el espacio de forma eficiente.
+Bolsillo interior con cierre para tus objetos pequeños.
+
+Gracias a su correa regulable, podés usarlo como morral o cartera. Un diseño versátil que se adapta a tu ritmo y te acompaña en cada movimiento.`,
     variants: [
       { color: "amarillo-pastel", colorLabel: "Amarillo Pastel", colorHex: "#F5E6A3", image: "/images/bolso-grande-amarillo.jpg", linkMP: "", stock: true },
       { color: "negro", colorLabel: "Negro", colorHex: "#1A1A1A", image: "/images/bolso-grande-negro.jpg", linkMP: "", stock: true },
-      { color: "crema", colorLabel: "Crema", colorHex: "#F5F0E8", image: "/images/bolso-grande-crema.jpg", linkMP: "", stock: true },
+      { color: "crema", colorLabel: "Crema", colorHex: "#ede5d8", image: "/images/bolso-grande-crema.jpg", linkMP: "", stock: true },
     ],
   },
   {
@@ -47,28 +47,22 @@ Diseñado para acompañarte con estilo y funcionalidad en cada momento.`,
     name: "Bolso Chico",
     price: 37000,
     priceCash: 29600,
-    description: `Podés usarla como bandolera, cartera, bolso de mano o al hombro 
+    description: `Bolso Chico: versatilidad y espacio en armonía
 
-Tiene cierre externo + un bolsillo externo con cierre.
-Y lo mejor: un cierre que rodea todo el bolso y permite ampliar su capacidad! Ideal para llevar muchas cositas :)
+El aliado perfecto para tu día a día. Diseñado para adaptarse a tus planes, combina un diseño compacto con un cierre perimetral expansible que amplía su capacidad para cuando necesitás llevar más cosas. 
 
-Además, su interior es impermeable y cuenta con:
-· Separador
-· Bolsillo para auriculares
-· Bolsillo para labial
-· Portallaves 
+Tiene un cierre externo con bolsillo para mayor seguridad y un interior impermeable pensado para mantener el orden de forma natural:
 
-Medidas:
-Alto: 15cm
-Ancho: 27cm
-Profundidad sin expandir la capacidad: 3cm
-Profundidad al expandir la capacidad: 7cm
+Portallaves integrado para tenerlas siempre a mano.
+Separador interno que organiza el espacio de forma eficiente.
+Bolsillo especial para tus auriculares.
+Bolsillo dedicado para tu labial favorito.
 
-Al ser de producción artesanal las medidas pueden variar unos cm / Se recomienda lavar la prenda a mano.`,
+Gracias a su correa regulable, podés usarlo como bandolera, cartera, bolso de mano o al hombro. Un diseño versátil que se adapta a tu ritmo y te acompaña en cada movimiento. `,
     variants: [
       { color: "marron", colorLabel: "Marrón", colorHex: "#7B4F2E", image: "/images/bolso-chico-marron.jpg", linkMP: "", stock: true },
       { color: "negro", colorLabel: "Negro", colorHex: "#1A1A1A", image: "/images/bolso-chico-negro.jpg", linkMP: "", stock: true },
-      { color: "crema", colorLabel: "Crema", colorHex: "#F5F0E8", image: "/images/bolso-chico-crema.jpg", linkMP: "", stock: true },
+      { color: "crema", colorLabel: "Crema", colorHex: "#ede5d8", image: "/images/bolso-chico-crema.jpg", linkMP: "", stock: true },
     ],
   },
 ];

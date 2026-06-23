@@ -152,10 +152,10 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
           {added ? "¡Agregado!" : selected.stock ? "Agregar al carrito" : "Agotado"}
         </motion.button>
 
-        {/* DESCRIPCIÓN DEL PRODUCTO (Responsiva) */}
+        
         {product.description && (
           <>
-            <p className="hidden md:block text-sm text-[#7B6B64] font-light leading-relaxed mt-2 border-t border-[#E6D8CF]/50 pt-4 whitespace-pre-line">
+            <p className="hidden md:block text-[13px] text-[#7B6B64] font-light leading-relaxed mt-2 border-t border-[#E6D8CF]/50 pt-4 whitespace-pre-line">
               {product.description}
             </p>
 
@@ -163,7 +163,7 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
               <button
                 type="button"
                 onClick={() => setIsDescOpen(!isDescOpen)}
-                className="w-full flex justify-between items-center text-[14px] font-semibold text-[#421A1E] py-2"
+                className="w-full flex justify-between items-center text-[14px] font-normal text-[#421A1E] py-2"
               >
                 Ver descripción
                 <svg className={`w-4 h-4 transition-transform duration-300 ${isDescOpen ? "rotate-180" : ""}`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -179,7 +179,7 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden"
                   >
-                    <p className="text-sm text-[#7B6B64] font-light leading-relaxed mt-1 pb-2 whitespace-pre-line">
+                    <p className="text-[13px] text-[#7B6B64] font-light leading-relaxed mt-1 pb-2 whitespace-pre-line">
                       {product.description}
                     </p>
                   </motion.div>

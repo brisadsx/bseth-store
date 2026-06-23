@@ -19,6 +19,9 @@ export async function POST(req: NextRequest) {
 
     const shippingCost = Number(shipping) || 0;
 
+
+    const isLocalhost = host.includes("localhost");
+
     const preference = new Preference(client);
 
     const response = await preference.create({
@@ -35,7 +38,6 @@ export async function POST(req: NextRequest) {
           currency_id: "ARS",
         })),
 
-        
         ...(shippingCost > 0 && {
           shipments: {
             mode: "not_specified",
@@ -49,6 +51,8 @@ export async function POST(req: NextRequest) {
           pending: `${baseUrl}/checkout`,
         },
         
+      
+        ...(!isLocalhost && { auto_return: "approved" }), 
       },
     });
 

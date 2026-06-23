@@ -182,12 +182,12 @@ export default function CheckoutPage() {
           <h1 className="text-3xl md:text-5xl font-bold text-[#421A1E] tracking-tight">Checkout</h1>
         </div>
 
-        {/* Resumen mobile (STICKY FLOTANTE) */}
+       
         <div className="lg:hidden sticky top-0 z-40 bg-[#F6EEE9] -mx-6 px-6 pt-4 pb-4 border-b border-[#E6D8CF] mb-8 shadow-sm">
           <button
             type="button"
             onClick={() => setIsMobileSummaryOpen(!isMobileSummaryOpen)}
-            className="w-full flex justify-between items-center text-base font-semibold"
+            className="w-full flex justify-between items-center text-base font-normal"
           >
             <span className="text-[#421A1E] flex items-center gap-2">
               <svg className={`w-4 h-4 transition-transform ${isMobileSummaryOpen ? "rotate-180" : ""}`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -258,7 +258,7 @@ export default function CheckoutPage() {
             <button
               type="button"
               onClick={() => setShowCouponInput(true)}
-              className="w-full flex justify-between items-center text-[14.5px] font-semibold text-[#421A1E] hover:text-[#BD7A50] transition-colors"
+              className="w-full flex justify-between items-center text-[14.5px] font-normal text-[#421A1E] hover:text-[#BD7A50] transition-colors"
             >
               Agregar cupón de descuento
               <span className="text-xl font-light leading-none">+</span>
@@ -384,8 +384,8 @@ export default function CheckoutPage() {
                   <div className="flex items-center gap-4">
                     <input type="radio" name="shipping" checked={selectedShippingId === "pickup"} onChange={() => { setSelectedShippingId("pickup"); setPaymentMethod("cash"); }} className="accent-[#BD7A50] w-4 h-4" />
                     <div>
-                      <p className="text-base font-semibold text-[#421A1E] transition-colors">Retiro en Palermo · Borges 1975</p>
-                      <p className="text-sm text-[#7B6B64] mt-0.5">Lun–Vie 10–18hs · Sáb 10–13hs · A partir de 48hs hábiles</p>
+                      <p className="text-base font-semibold text-[#421A1E] transition-colors">Retiro en Borges 1975, Palermo Soho</p>
+                      <p className="text-sm text-[#7B6B64] mt-0.5">A partir de 48hs hábiles</p>
                     </div>
                   </div>
                   <span className="text-base font-bold text-[#BD7A50]">Gratis</span>
@@ -436,7 +436,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-4">
                       <input type="radio" name="payment" checked={paymentMethod === "cash"} onChange={() => setPaymentMethod("cash")} className="accent-[#BD7A50] w-4 h-4" />
                       <div className="flex flex-col">
-                        <span className="text-[15px] font-semibold text-[#421A1E] transition-colors">Solo en efectivo</span>
+                        <span className="text-[15px] font-semibold text-[#421A1E] transition-colors">En efectivo</span>
                         <span className="text-sm text-[#7B6B64] mt-1">Pagás al retirar</span>
                       </div>
                     </div>
