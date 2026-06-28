@@ -1,4 +1,3 @@
-// data/products.ts
 
 export interface ProductVariant {
   color: string;
@@ -39,7 +38,7 @@ Gracias a su correa regulable, podés usarlo como morral o cartera. Un diseño v
     variants: [
       { color: "amarillo-pastel", colorLabel: "Amarillo Pastel", colorHex: "#F5E6A3", image: "/images/bolso-grande-amarillo.jpg", linkMP: "", stock: true },
       { color: "negro", colorLabel: "Negro", colorHex: "#1A1A1A", image: "/images/bolso-grande-negro.jpg", linkMP: "", stock: true },
-      { color: "crema", colorLabel: "Crema", colorHex: "#ede5d8", image: "/images/bolso-grande-crema.jpg", linkMP: "", stock: true },
+      { color: "bordo", colorLabel: "Bordo", colorHex: "#5d163b", image: "/images/bolso-grande-bordo.jpg", linkMP: "", stock: true },
     ],
   },
   {

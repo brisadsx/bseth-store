@@ -17,13 +17,13 @@ export async function POST(req: NextRequest) {
         company: "Bseth",
         email: "hola.bseth@gmail.com", 
         phone: "5491162651748",         
-        street: "Borges",       
-        number: "1975",              
-        district: "Ciudad de Buenos Aires",
-        city: "Palermo Soho",
+        street: "General Hornos",       
+        number: "1120",              
+        district: "Buenos Aires",
+        city: "Lomas del Mirador",
         state: "B", 
         country: "AR",
-        postalCode: "1414"
+        postalCode: "1752"
       },
       destination: {
         name: "Cliente",
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    const response = await fetch("https://api.envia.com/ship/rate/", {
+    const response = await fetch("https://api-test.envia.com/ship/rate/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -13,7 +13,7 @@ interface ShippingRate {
   totalPrice: number | string;
 }
 
-// Input estilo píldora COMPACTO
+
 const PillInput = ({ 
   placeholder, type = "text", value, onChange, onKeyDown, className = ""
 }: { 
@@ -29,13 +29,43 @@ const PillInput = ({
   />
 );
 
+
+const PillSelect = ({ 
+  value, onChange, className = "", children 
+}: { 
+  value: string; onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void; className?: string; children: React.ReactNode;
+}) => (
+  <div className={`relative w-full ${className}`}>
+    <select
+      value={value}
+      onChange={onChange}
+      className="w-full bg-transparent border border-[#E6D8CF] rounded-full px-4 py-2.5 text-sm text-[#421A1E] outline-none focus:border-[#BD7A50] transition-colors appearance-none cursor-pointer"
+    >
+      {children}
+    </select>
+    {/* Flechita personalizada */}
+    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#7B6B64]">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    </div>
+  </div>
+);
+
 export default function CheckoutPage() {
   const { cart, getTotal } = useCart();
   const [isLoading, setIsLoading] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"mp" | "cash" | "transfer">("cash"); 
   const [isMobileSummaryOpen, setIsMobileSummaryOpen] = useState(false);
 
-  const [customer, setCustomer] = useState({ email: "", name: "", phone: "" });
+  const [customer, setCustomer] = useState({ 
+  email: "", 
+  name: "", 
+  phone: "", 
+  street: "", 
+  city: "", 
+  province: "C" 
+});
 
   const [zipCode, setZipCode] = useState("");
   const [calculatedZip, setCalculatedZip] = useState("");
@@ -61,6 +91,42 @@ export default function CheckoutPage() {
       setCalculatedZip(zipCode);
       const cpNum = parseInt(zipCode, 10);
       
+      let detectedProvince = customer.province;
+      
+      if (cpNum >= 1000 && cpNum <= 1499) detectedProvince = "C";
+      else if (
+        (cpNum >= 1500 && cpNum <= 1999) || 
+        (cpNum >= 2900 && cpNum <= 2999) || 
+        (cpNum >= 6000 && cpNum <= 6299) || 
+        (cpNum >= 6400 && cpNum <= 7999) || 
+        (cpNum >= 8000 && cpNum <= 8199)
+      ) detectedProvince = "B"; 
+      else if ((cpNum >= 2000 && cpNum <= 2799) || (cpNum >= 3000 && cpNum <= 3099)) detectedProvince = "S"; 
+      else if ((cpNum >= 2800 && cpNum <= 2899) || (cpNum >= 3100 && cpNum <= 3299)) detectedProvince = "E"; 
+      else if (cpNum >= 3300 && cpNum <= 3399) detectedProvince = "N"; 
+      else if (cpNum >= 3400 && cpNum <= 3499) detectedProvince = "W"; 
+      else if (cpNum >= 3500 && cpNum <= 3599) detectedProvince = "H"; 
+      else if (cpNum >= 3600 && cpNum <= 3699) detectedProvince = "P"; 
+      else if (cpNum >= 4000 && cpNum <= 4199) detectedProvince = "T"; 
+      else if (cpNum >= 4200 && cpNum <= 4399) detectedProvince = "G"; 
+      else if (cpNum >= 4400 && cpNum <= 4599) detectedProvince = "A";
+      else if (cpNum >= 4600 && cpNum <= 4699) detectedProvince = "Y"; 
+      else if (cpNum >= 4700 && cpNum <= 4799) detectedProvince = "K";
+      else if ((cpNum >= 5000 && cpNum <= 5299) || (cpNum >= 5800 && cpNum <= 5999)) detectedProvince = "X"; 
+      else if (cpNum >= 5300 && cpNum <= 5399) detectedProvince = "F";
+      else if (cpNum >= 5400 && cpNum <= 5499) detectedProvince = "J"; 
+      else if (cpNum >= 5500 && cpNum <= 5699) detectedProvince = "M"; 
+      else if (cpNum >= 5700 && cpNum <= 5799) detectedProvince = "D"; 
+      else if (cpNum >= 6300 && cpNum <= 6399) detectedProvince = "L"; 
+      else if (cpNum >= 8300 && cpNum <= 8399) detectedProvince = "Q"; 
+      else if (cpNum >= 8400 && cpNum <= 8599) detectedProvince = "R";
+      else if (cpNum >= 9000 && cpNum <= 9299) detectedProvince = "U"; 
+      else if (cpNum >= 9400 && cpNum <= 9405) detectedProvince = "Z";
+      else if (cpNum >= 9410 && cpNum <= 9499) detectedProvince = "V"; 
+      
+      
+      setCustomer(prev => ({ ...prev, province: detectedProvince }));
+
       if (cpNum >= 1000 && cpNum <= 1499) { setSelectedShippingId("moto_caba"); setPaymentMethod("mp"); }
       else if (cpNum >= 1500 && cpNum <= 1999) { setSelectedShippingId("moto_gba"); setPaymentMethod("mp"); }
       else if (data.data && data.data.length > 0) { setSelectedShippingId(data.data[0].serviceDescription); setPaymentMethod("mp"); }
@@ -78,8 +144,7 @@ export default function CheckoutPage() {
     } catch { alert("Error al validar el cupón"); }
   };
 
-  // MATEMÁTICA DE PRECIOS Y DESCUENTOS
-  const total = getTotal(); // Precio base (Tarjetas)
+  const total = getTotal(); 
   const freeShippingThreshold = 150000;
   const isFreeShipping = total >= freeShippingThreshold;
 
@@ -134,7 +199,7 @@ export default function CheckoutPage() {
         text = `Hola Brisa! Soy ${customer.name}. Quiero confirmar mi pedido:%0A%0A${orderDetails}%0A%0AEntrega: ${deliveryText}%0AMedio de pago: Transferencia Bancaria (15% OFF)%0ATotal a pagar: ${formatPrice(finalTotalTransfer)}%0A%0AMi email es: ${customer.email}%0A%0A¡Espero los datos de tu cuenta para transferir!`;
       }
 
-      window.open(`https://wa.me/5491100000000?text=${text}`, "_blank");
+      window.open(`https://wa.me/5491162651748?text=${text}`, "_blank");
       return;
     }
 
@@ -143,18 +208,39 @@ export default function CheckoutPage() {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: cart, shipping: shippingCost }),
+        body: JSON.stringify({ 
+          items: cart, 
+          shipping: shippingCost,
+          customerData: {
+            nombre: customer.name,
+            email: customer.email,
+            telefono: customer.phone,
+            calle: customer.street,
+            ciudad: customer.city,
+            codigoPostal: calculatedZip,
+            provincia: customer.province
+          }
+        })
       });
+      
       const data = await response.json();
-      if (data.url) { window.location.assign(data.url); }
-      else { setIsLoading(false); }
+      
+      if (data.url) { 
+        window.location.assign(data.url); 
+      } else { 
+        setIsLoading(false); 
+      }
     } catch (error) {
       console.error(error);
       setIsLoading(false);
     }
   };
 
-  const isFormValid = customer.name.trim() !== "" && customer.email.trim() !== "" && customer.phone.trim() !== "";
+  const isFormValid = 
+  customer.name.trim() !== "" && 
+  customer.email.trim() !== "" && 
+  customer.phone.trim() !== "" &&
+  (selectedShippingId === "pickup" || (customer.street.trim() !== "" && customer.city.trim() !== ""));
 
   if (cart.length === 0) {
     return (
@@ -333,7 +419,7 @@ export default function CheckoutPage() {
                         {isLoadingRates ? "..." : "Calcular"}
                       </button>
                     </div>
-                    <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noreferrer" className="text-xs text-[#7B6B64] underline hover:text-[#BD7A50] transition-colors pl-2">
+                    <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noreferrer" className="text-[13px] text-[#7B6B64] underline hover:text-[#BD7A50] transition-colors pl-2">
                       No sé mi CP
                     </a>
                   </div>
@@ -346,7 +432,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-4">
                       <input type="radio" name="shipping" checked={selectedShippingId === "moto_caba"} onChange={() => { setSelectedShippingId("moto_caba"); setPaymentMethod("transfer"); }} className="accent-[#BD7A50] w-4 h-4" />
                       <div>
-                        <p className="text-base font-semibold text-[#421A1E] transition-colors">Moto CABA · 24hs hábiles</p>
+                        <p className="text-base font-norm bold text-[#421A1E] transition-colors">Moto CABA · 24hs hábiles</p>
                         <p className="text-sm text-[#7B6B64] mt-0.5">Envío express a domicilio</p>
                       </div>
                     </div>
@@ -359,7 +445,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-4">
                       <input type="radio" name="shipping" checked={selectedShippingId === "moto_gba"} onChange={() => { setSelectedShippingId("moto_gba"); setPaymentMethod("transfer"); }} className="accent-[#BD7A50] w-4 h-4" />
                       <div>
-                        <p className="text-base font-semibold text-[#421A1E] transition-colors">Moto GBA · 24-48hs hábiles</p>
+                        <p className="text-base font-norm bold text-[#421A1E] transition-colors">Moto GBA · 24-48hs hábiles</p>
                         <p className="text-sm text-[#7B6B64] mt-0.5">Envío express a domicilio</p>
                       </div>
                     </div>
@@ -372,7 +458,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-4">
                       <input type="radio" name="shipping" checked={selectedShippingId === rate.serviceDescription} onChange={() => { setSelectedShippingId(rate.serviceDescription); setPaymentMethod("transfer"); }} className="accent-[#BD7A50] w-4 h-4" />
                       <div>
-                        <p className="text-base font-semibold text-[#421A1E] transition-colors">Andreani · {rate.deliveryEstimate}</p>
+                        <p className="text-base font-norm bold text-[#421A1E] transition-colors">Andreani · {rate.deliveryEstimate}</p>
                         <p className="text-sm text-[#7B6B64] mt-0.5">{rate.serviceDescription}</p>
                       </div>
                     </div>
@@ -384,7 +470,7 @@ export default function CheckoutPage() {
                   <div className="flex items-center gap-4">
                     <input type="radio" name="shipping" checked={selectedShippingId === "pickup"} onChange={() => { setSelectedShippingId("pickup"); setPaymentMethod("cash"); }} className="accent-[#BD7A50] w-4 h-4" />
                     <div>
-                      <p className="text-base font-semibold text-[#421A1E] transition-colors">Retiro en Borges 1975, Palermo Soho</p>
+                      <p className="text-base font-norm bold text-[#421A1E] transition-colors">Retiro en Borges 1975, Palermo Soho</p>
                       <p className="text-sm text-[#7B6B64] mt-0.5">A partir de 48hs hábiles</p>
                     </div>
                   </div>
@@ -393,9 +479,52 @@ export default function CheckoutPage() {
               </div>
 
               {selectedShippingId !== "pickup" && calculatedZip && (
-                <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
-                  <PillInput placeholder="Calle y número" />
-                  <PillInput placeholder="Ciudad / Barrio" />
+                <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-12 gap-3 mt-2">
+                  <div className="sm:col-span-5">
+                    <PillInput 
+                      placeholder="Calle y número" 
+                      value={customer.street} 
+                      onChange={e => setCustomer({...customer, street: e.target.value})} 
+                    />
+                  </div>
+                  <div className="sm:col-span-4">
+                    <PillInput 
+                      placeholder="Ciudad / Barrio" 
+                      value={customer.city} 
+                      onChange={e => setCustomer({...customer, city: e.target.value})} 
+                    />
+                  </div>
+                  <div className="sm:col-span-3">
+                    <PillSelect
+                      value={customer.province}
+                      onChange={e => setCustomer({...customer, province: e.target.value})}
+                    >
+                      <option value="C">Capital Federal</option>
+                      <option value="B">Buenos Aires</option>
+                      <option value="X">Córdoba</option>
+                      <option value="S">Santa Fe</option>
+                      <option value="M">Mendoza</option>
+                      <option value="K">Catamarca</option>
+                      <option value="H">Chaco</option>
+                      <option value="U">Chubut</option>
+                      <option value="W">Corrientes</option>
+                      <option value="E">Entre Ríos</option>
+                      <option value="P">Formosa</option>
+                      <option value="Y">Jujuy</option>
+                      <option value="L">La Pampa</option>
+                      <option value="F">La Rioja</option>
+                      <option value="N">Misiones</option>
+                      <option value="Q">Neuquén</option>
+                      <option value="R">Río Negro</option>
+                      <option value="A">Salta</option>
+                      <option value="J">San Juan</option>
+                      <option value="D">San Luis</option>
+                      <option value="Z">Santa Cruz</option>
+                      <option value="G">S. del Estero</option>
+                      <option value="V">T. del Fuego</option>
+                      <option value="T">Tucumán</option>
+                    </PillSelect>
+                  </div>
                 </motion.div>
               )}
             </section>
@@ -436,7 +565,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-4">
                       <input type="radio" name="payment" checked={paymentMethod === "cash"} onChange={() => setPaymentMethod("cash")} className="accent-[#BD7A50] w-4 h-4" />
                       <div className="flex flex-col">
-                        <span className="text-[15px] font-semibold text-[#421A1E] transition-colors">En efectivo</span>
+                        <span className="text-[15px] font-norm bold text-[#421A1E] transition-colors">En efectivo</span>
                         <span className="text-sm text-[#7B6B64] mt-1">Pagás al retirar</span>
                       </div>
                     </div>
@@ -451,7 +580,7 @@ export default function CheckoutPage() {
               </div>
             </section>
 
-            {/* CTA Mobile */}
+            
             <div className="lg:hidden pb-10 mt-4">
               <button
                 onClick={handleCheckout}
@@ -464,13 +593,13 @@ export default function CheckoutPage() {
 
           </div>
 
-          {/* Columna derecha: Tu Pedido Desktop */}
+        
           <div className="hidden lg:block w-[400px] shrink-0">
             <div className="sticky top-12">
 
               <h2 className="text-xl font-bold text-[#421A1E] pb-4 border-b border-[#E6D8CF] mb-6">Tu pedido</h2>
 
-              {/* Items con nuevo Layout */}
+            
               <div className="flex flex-col gap-6 mb-8">
                 {cart.map(item => (
                   <div key={item.variantId} className="flex gap-5 items-start">
@@ -494,7 +623,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setShowCouponInput(true)}
-                    className="w-full flex justify-between items-center text-[14.5px] font-semibold text-[#421A1E] hover:text-[#BD7A50] transition-colors"
+                    className="w-full flex justify-between items-center text-[14.5px] font-normal text-[#421A1E] hover:text-[#BD7A50] transition-colors"
                   >
                     Agregar cupón de descuento
                     <span className="text-xl font-light leading-none">+</span>

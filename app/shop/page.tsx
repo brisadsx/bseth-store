@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { supabase } from "@/app/utils/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { products, formatPrice, type ProductVariant } from "@/data/products";
 import { useCart } from "@/store/useCart";
@@ -74,7 +75,7 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
 
         {!selected.stock && (
           <div className="absolute inset-0 bg-[#421A1E]/50 flex items-center justify-center">
-            <span className="text-xs font-medium tracking-widest uppercase text-[#FFFDFB]">
+            <span className="text-[15px] font-medium tracking-tight text-[#FFFDFB]">
               Agotado
             </span>
           </div>
@@ -219,6 +220,56 @@ const CartButton = () => {
 };
 
 export default function ShopPage() {
+  
+  const [liveProducts, setLiveProducts] = useState(products);
+  const [isLoadingStock, setIsLoadingStock] = useState(true);
+
+  useEffect(() => {
+    const fetchStock = async () => {
+      try {
+      
+        const { data: dbProducts, error } = await supabase
+          .from("productos")
+          .select("id, stock");
+
+        if (error) {
+          console.error("Error cargando stock:", error);
+          setIsLoadingStock(false);
+          return;
+        }
+
+        
+        if (dbProducts) {
+          const updatedProducts = products.map((product) => {
+            
+            const updatedVariants = product.variants.map((variant) => {
+              
+              const variantId = `${product.id}-${variant.color}`;
+              
+             
+              const dbMatch = dbProducts.find((dbItem) => dbItem.id === variantId);
+              
+             
+              const hasStock = dbMatch ? dbMatch.stock > 0 : false;
+              
+              return { ...variant, stock: hasStock };
+            });
+
+            return { ...product, variants: updatedVariants };
+          });
+
+          setLiveProducts(updatedProducts);
+        }
+      } catch (err) {
+        console.error("Falla al intentar leer Supabase:", err);
+      } finally {
+        setIsLoadingStock(false);
+      }
+    };
+
+    fetchStock();
+  }, []);
+
   return (
     <main
       className="min-h-screen bg-[#F6EEE9] text-[#421A1E] px-6 md:px-12 py-20"
@@ -242,9 +293,17 @@ export default function ShopPage() {
         transition={{ duration: 0.4, delay: 0.15 }}
         className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-16"
       >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
+        
+        {isLoadingStock ? (
+          <p className="col-span-1 sm:col-span-2 text-center text-[#7B6B64]">
+            Actualizando stock...
+          </p>
+        ) : (
+       
+          liveProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))
+        )}
       </motion.div>
 
       <CartButton />
