@@ -6,6 +6,7 @@ export interface ProductVariant {
   image: string;
   linkMP: string;
   stock: boolean;
+  stockQuantity?: number;
 }
 
 export interface Product {
@@ -21,8 +22,8 @@ export const products: Product[] = [
   {
     id: "bolso-grande",
     name: "Bolso Grande",
-    price: 62000,
-    priceCash: 49600,
+    price: 66000,
+    priceCash: 66000,
     description: `Bolso Grande: funcionalidad y estilo en armonía
 
 El aliado perfecto para tu día a día. Diseñado para quienes buscan practicidad sin sacrificar el diseño, combina una gran capacidad de guardado con un interior semi-impermeable que protege tus cosas y se limpia sin esfuerzo.
@@ -44,8 +45,8 @@ Gracias a su correa regulable, podés usarlo como morral o cartera. Un diseño v
   {
     id: "bolso-chico",
     name: "Bolso Chico",
-    price: 37000,
-    priceCash: 29600,
+    price: 50000,
+    priceCash: 50000,
     description: `Bolso Chico: versatilidad y espacio en armonía
 
 El aliado perfecto para tu día a día. Diseñado para adaptarse a tus planes, combina un diseño compacto con un cierre perimetral expansible que amplía su capacidad para cuando necesitás llevar más cosas. 
